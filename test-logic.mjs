@@ -1,0 +1,3 @@
+import assert from 'node:assert/strict';
+import {createRace,startRace,step,pickup,useItem} from './game/src/sim.js';
+let g=createRace();startRace(g);let [a,b]=g.karts;assert.equal(pickup(a,1),'rocket');b.progress=a.progress+1;useItem(g,a);assert.equal(b.spin,1.25);a.item='oil';useItem(g,a);b.progress=a.progress-.12;b.lane=a.lane;step(g,.01,{});assert.ok(b.spin>1.2);g=createRace();startRace(g);for(let i=0;i<20000&&g.state==='race';i++)step(g,1/60,{autopilot:true});assert.equal(g.state,'finish');for(const k of g.karts){assert.equal(k.lapTimes.length,3);assert.ok(k.finishTime>0)}console.log('Logic passed:',g.karts.map(k=>`${k.name} ${k.finishTime.toFixed(2)}s`).join(', '));

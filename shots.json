@@ -1,0 +1,6 @@
+{
+  "1-start.jpg": "Opened game/index.html?shot=start at 1280x800 and captured the title screen.",
+  "2-race.jpg": "Opened game/index.html?shot=race at 1280x800 and captured the deterministic mid-race state.",
+  "3-item.jpg": "Opened game/index.html?shot=item at 1280x800 and captured the turbo action state.",
+  "4-finish.jpg": "Opened game/index.html?shot=finish at 1280x800 and captured the results table."
+}
